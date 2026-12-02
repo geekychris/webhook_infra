@@ -154,6 +154,11 @@ func TestRocksDBIsolation(t *testing.T) {
 	}
 }
 
+// TestRocksDBCursorCompaction verifies that runCompaction no longer deletes
+// ACKed entries just because the cursor advanced past them (fa7b8ba disabled
+// cursor-based deletion so streaming clients can still replay ACKed events;
+// only TTL-based compaction deletes entries). The cursor itself still
+// advances and is persisted.
 func TestRocksDBCursorCompaction(t *testing.T) {
 	s := setupRocksDBStore(t)
 
@@ -163,11 +168,16 @@ func TestRocksDBCursorCompaction(t *testing.T) {
 	s.runCompaction()
 
 	entries, _ := s.Read("sub-1", 0, 10)
-	if len(entries) != 2 {
-		t.Fatalf("expected 2 entries after compaction, got %d", len(entries))
+	if len(entries) != 5 {
+		t.Fatalf("expected all 5 entries to remain (no cursor-based deletion), got %d", len(entries))
 	}
-	if entries[0].Position != 4 || entries[1].Position != 5 {
-		t.Errorf("expected positions [4,5], got [%d,%d]", entries[0].Position, entries[1].Position)
+	if entries[0].Position != 1 || entries[4].Position != 5 {
+		t.Errorf("expected positions [1..5], got %v", entries)
+	}
+
+	cursor, _ := s.GetCursor("sub-1")
+	if cursor != 3 {
+		t.Errorf("cursor: expected 3, got %d", cursor)
 	}
 
 	tail, _ := s.GetTailPosition("sub-1")

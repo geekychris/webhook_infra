@@ -11,7 +11,7 @@ type ScheduleEntry struct {
 	SubscriptionID string
 	SubscriberID   string
 	WebhookURL     string
-	SigningKey      []byte
+	SigningKey     []byte
 	MaxBatchSize   int
 	PendingCount   uint64
 	BackoffUntil   time.Time

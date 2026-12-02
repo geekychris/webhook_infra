@@ -108,9 +108,9 @@ func createSubscriber(t *testing.T, name, webhookEndpoint string) string {
 func createSubscription(t *testing.T, subscriberID string, eventTypes []string, mode string) string {
 	t.Helper()
 	body := map[string]interface{}{
-		"event_types":   eventTypes,
-		"source_filter": "*",
-		"delivery_mode": mode,
+		"event_types":    eventTypes,
+		"source_filter":  "*",
+		"delivery_mode":  mode,
 		"max_batch_size": 10,
 	}
 	status, result := httpJSON(t, "POST",

@@ -195,13 +195,13 @@ func main() {
 
 		// Enrich subscriptions with subscriber info
 		type target struct {
-			SubscriptionID string                 `json:"subscription_id"`
-			SubscriberID   string                 `json:"subscriber_id"`
-			SubscriberName string                 `json:"subscriber_name"`
-			WebhookURL     string                 `json:"webhook_url"`
-			DeliveryMode   string                 `json:"delivery_mode"`
-			EventTypes     interface{}            `json:"event_types"`
-			Active         interface{}            `json:"active"`
+			SubscriptionID string                   `json:"subscription_id"`
+			SubscriberID   string                   `json:"subscriber_id"`
+			SubscriberName string                   `json:"subscriber_name"`
+			WebhookURL     string                   `json:"webhook_url"`
+			DeliveryMode   string                   `json:"delivery_mode"`
+			EventTypes     interface{}              `json:"event_types"`
+			Active         interface{}              `json:"active"`
 			EntityMappings []map[string]interface{} `json:"entity_mappings"`
 		}
 

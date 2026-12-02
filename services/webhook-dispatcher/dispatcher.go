@@ -8,8 +8,8 @@ import (
 
 	"github.com/example/event-gateway/internal/backoff"
 	"github.com/example/event-gateway/internal/model"
-	"github.com/example/event-gateway/internal/readyqueue"
 	queuev1 "github.com/example/event-gateway/internal/proto/queue/v1"
+	"github.com/example/event-gateway/internal/readyqueue"
 )
 
 // subMeta caches subscription + subscriber metadata.
@@ -18,7 +18,7 @@ type subMeta struct {
 	DeliveryMode string
 	MaxBatchSize int
 	WebhookURL   string
-	SigningKey    []byte
+	SigningKey   []byte
 }
 
 // Dispatcher delivers webhook events using a blocking ready-queue pattern:
@@ -61,12 +61,12 @@ func NewDispatcher(
 	logger *slog.Logger,
 ) *Dispatcher {
 	return &Dispatcher{
-		queueClient: queueClient,
-		registry:    registry,
-		sender:      sender,
-		readyQ:      readyQ,
-		instanceID:  instanceID,
-		logger:      logger,
+		queueClient:    queueClient,
+		registry:       registry,
+		sender:         sender,
+		readyQ:         readyQ,
+		instanceID:     instanceID,
+		logger:         logger,
 		backoff:        backoff.DefaultPolicy(),
 		leaseTTL:       30,
 		metaCache:      make(map[string]*subMeta),

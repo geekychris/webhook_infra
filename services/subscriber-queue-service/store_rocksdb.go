@@ -25,7 +25,7 @@ const (
 //
 // Key design (all keys share the default column family):
 //   - Queue data:  "q\x00" + <subID> + "\x00" + <8-byte big-endian position>
-//                  Value: <8-byte enqueue timestamp nanos> + <event bytes>
+//     Value: <8-byte enqueue timestamp nanos> + <event bytes>
 //   - Cursors:     "c\x00" + <subID>  →  8-byte big-endian position
 //   - Tails:       "t\x00" + <subID>  →  8-byte big-endian position
 //

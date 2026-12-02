@@ -13,9 +13,9 @@ type QueueEntry struct {
 
 // SubscriptionState tracks the delivery state for a subscription queue.
 type SubscriptionState struct {
-	SubscriptionID     SubscriptionID `json:"subscription_id"`
-	TailSeq            QueuePosition  `json:"tail_seq"`
-	AckedSeq           QueuePosition  `json:"acked_seq"`
-	LeaseEpoch         Epoch          `json:"lease_epoch"`
-	ConsecutiveFailures int           `json:"consecutive_failures"`
+	SubscriptionID      SubscriptionID `json:"subscription_id"`
+	TailSeq             QueuePosition  `json:"tail_seq"`
+	AckedSeq            QueuePosition  `json:"acked_seq"`
+	LeaseEpoch          Epoch          `json:"lease_epoch"`
+	ConsecutiveFailures int            `json:"consecutive_failures"`
 }

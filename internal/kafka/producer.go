@@ -22,7 +22,7 @@ func NewProducer(brokers []string, topic string) *Producer {
 			RequiredAcks: kafka.RequireAll,
 			Async:        false,
 			BatchTimeout: 10 * time.Millisecond, // flush quickly for low-latency
-			BatchSize:    100,                    // batch up to 100 messages per write
+			BatchSize:    100,                   // batch up to 100 messages per write
 		},
 	}
 }

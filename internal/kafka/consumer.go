@@ -24,8 +24,8 @@ func NewConsumer(brokers []string, topic, groupID string, logger *slog.Logger) *
 			Brokers:  brokers,
 			Topic:    topic,
 			GroupID:  groupID,
-			MinBytes: 1e3,       // 1 KB
-			MaxBytes: 10e6,      // 10 MB
+			MinBytes: 1e3,  // 1 KB
+			MaxBytes: 10e6, // 10 MB
 			MaxWait:  500 * time.Millisecond,
 		}),
 		logger: logger,

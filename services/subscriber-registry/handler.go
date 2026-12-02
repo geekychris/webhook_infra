@@ -28,7 +28,7 @@ func NewHandler(store *Store, logger *slog.Logger) *Handler {
 // ---------------------------------------------------------------------------
 
 type createSubscriberRequest struct {
-	ID         string `json:"id"`          // optional: custom ID; auto-generated if empty
+	ID         string `json:"id"` // optional: custom ID; auto-generated if empty
 	Name       string `json:"name"`
 	WebhookURL string `json:"webhook_url"`
 	StreamAuth string `json:"stream_auth"`

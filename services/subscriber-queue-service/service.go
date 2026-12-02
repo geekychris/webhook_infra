@@ -97,9 +97,9 @@ func (s *Service) Read(ctx context.Context, req *queuev1.ReadRequest) (*queuev1.
 			continue
 		}
 		queueEntries = append(queueEntries, &queuev1.QueueEntry{
-			Position:       e.Position,
-			SubscriptionId: req.SubscriptionId,
-			Event:          &ev,
+			Position:        e.Position,
+			SubscriptionId:  req.SubscriptionId,
+			Event:           &ev,
 			EnqueuedAtNanos: e.EnqueuedAt,
 		})
 	}

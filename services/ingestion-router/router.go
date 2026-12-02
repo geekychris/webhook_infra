@@ -20,13 +20,13 @@ import (
 // Router consumes ECST events from Kafka, matches them to subscriptions, maps
 // them to CloudEvents, and publishes SendableEvents to the sendable-events topic.
 type Router struct {
-	consumer       *kafka.Consumer
-	producer       *kafka.Producer
-	baseMatcher    *matcher.Matcher
-	entityMatcher  *matcher.EntityMatcher
-	mapper         *mapper.Mapper
-	configAddr     string
-	logger         *slog.Logger
+	consumer      *kafka.Consumer
+	producer      *kafka.Producer
+	baseMatcher   *matcher.Matcher
+	entityMatcher *matcher.EntityMatcher
+	mapper        *mapper.Mapper
+	configAddr    string
+	logger        *slog.Logger
 
 	mu   sync.RWMutex
 	subs map[string]model.Subscription // keyed by subscription ID

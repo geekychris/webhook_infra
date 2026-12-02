@@ -98,6 +98,22 @@ func TestPersistentCompaction(t *testing.T) {
 	}
 }
 
+// TestCompactionRemovesAckedEntries reproduces CONDUIT-2: after SetCursor
+// advances the ACKed position, runCompaction is expected to drop entries at
+// or below the cursor (mirroring TestPersistentCompaction's assertion), but
+// currently leaves every entry in place because cursor-based compaction is
+// disabled.
+func TestCompactionRemovesAckedEntries(t *testing.T) {
+	s := setupPersistentStore(t)
+	s.Append("sub-1", [][]byte{[]byte("a"), []byte("b"), []byte("c"), []byte("d"), []byte("e")})
+	s.SetCursor("sub-1", 3)
+	s.runCompaction()
+	entries, _ := s.Read("sub-1", 0, 10)
+	if len(entries) != 2 || entries[0].Position != 4 {
+		t.Errorf("expected [4,5] after cursor-based compaction, got %v", entries)
+	}
+}
+
 func TestPersistentTTLCompaction(t *testing.T) {
 	s := setupPersistentStoreWithTTL(t, 50*time.Millisecond)
 	s.Append("sub-1", [][]byte{[]byte("old-a"), []byte("old-b")})

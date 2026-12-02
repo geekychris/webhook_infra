@@ -2,10 +2,11 @@
 // receives CloudEvents in real-time, and sends ACK messages.
 //
 // Usage:
-//   go run ./examples/stream-client \
-//     -gateway ws://localhost:18090/v1/stream \
-//     -subscription <subscription-id> \
-//     -token test-token
+//
+//	go run ./examples/stream-client \
+//	  -gateway ws://localhost:18090/v1/stream \
+//	  -subscription <subscription-id> \
+//	  -token test-token
 package main
 
 import (

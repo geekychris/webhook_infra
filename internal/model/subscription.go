@@ -15,7 +15,7 @@ type TenantID string
 type DeliveryMode string
 
 const (
-	DeliveryWebhook  DeliveryMode = "webhook"
+	DeliveryWebhook   DeliveryMode = "webhook"
 	DeliveryStreaming DeliveryMode = "stream"
 )
 
@@ -24,7 +24,7 @@ type Subscriber struct {
 	ID         SubscriberID `json:"id" db:"id"`
 	Name       string       `json:"name" db:"name"`
 	WebhookURL string       `json:"webhook_url,omitempty" db:"webhook_url"`
-	SigningKey  []byte       `json:"-" db:"signing_key"`
+	SigningKey []byte       `json:"-" db:"signing_key"`
 	StreamAuth string       `json:"stream_auth,omitempty" db:"stream_auth"`
 	CreatedAt  time.Time    `json:"created_at" db:"created_at"`
 	UpdatedAt  time.Time    `json:"updated_at" db:"updated_at"`

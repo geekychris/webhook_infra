@@ -28,10 +28,10 @@ func NewAdminHandler(pool *pgxpool.Pool, queueClient queuev1.QueueServiceClient,
 }
 
 type subscriptionSummary struct {
-	ID           string `json:"id"`
-	SubscriberID string `json:"subscriber_id"`
-	DeliveryMode string `json:"delivery_mode"`
-	Active       bool   `json:"active"`
+	ID           string   `json:"id"`
+	SubscriberID string   `json:"subscriber_id"`
+	DeliveryMode string   `json:"delivery_mode"`
+	Active       bool     `json:"active"`
 	EventTypes   []string `json:"event_types"`
 }
 

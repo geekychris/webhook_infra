@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/example/event-gateway/internal/readyqueue"
 	queuev1 "github.com/example/event-gateway/internal/proto/queue/v1"
+	"github.com/example/event-gateway/internal/readyqueue"
 	"nhooyr.io/websocket"
 )
 

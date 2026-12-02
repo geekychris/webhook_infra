@@ -13,8 +13,8 @@ import (
 	"github.com/example/event-gateway/internal/config"
 	"github.com/example/event-gateway/internal/health"
 	"github.com/example/event-gateway/internal/observability"
-	"github.com/example/event-gateway/internal/readyqueue"
 	queuev1 "github.com/example/event-gateway/internal/proto/queue/v1"
+	"github.com/example/event-gateway/internal/readyqueue"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 	"google.golang.org/grpc"
@@ -86,7 +86,7 @@ func NewRegistryClient(baseURL string) *RegistryClient {
 type subscriberInfo struct {
 	ID         string `json:"id"`
 	WebhookURL string `json:"webhook_url"`
-	SigningKey  []byte `json:"signing_key"`
+	SigningKey []byte `json:"signing_key"`
 }
 
 type subscriptionInfo struct {

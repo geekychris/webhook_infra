@@ -26,14 +26,14 @@ type storedEvent struct {
 	ID            string          `json:"id"`
 	Channel       string          `json:"channel"` // "webhook" | "stream"
 	ReceivedAt    time.Time       `json:"received_at"`
-	Event         json.RawMessage `json:"event"`          // the CloudEvent JSON
-	HMACStatus    string          `json:"hmac_status"`    // "valid" | "invalid" | "none"
-	QueuePosition uint64          `json:"queue_position"` // stream only
-	BatchID       string          `json:"batch_id"`       // webhook: groups events from same HTTP POST
-	BatchSize     int             `json:"batch_size"`     // webhook: how many events in this POST
-	BatchIndex    int             `json:"batch_index"`    // webhook: position within batch (1-based)
-	ContentType   string          `json:"content_type"`   // webhook: Content-Type header
-	Signature     string          `json:"signature"`      // webhook: X-Webhook-Signature header
+	Event         json.RawMessage `json:"event"`            // the CloudEvent JSON
+	HMACStatus    string          `json:"hmac_status"`      // "valid" | "invalid" | "none"
+	QueuePosition uint64          `json:"queue_position"`   // stream only
+	BatchID       string          `json:"batch_id"`         // webhook: groups events from same HTTP POST
+	BatchSize     int             `json:"batch_size"`       // webhook: how many events in this POST
+	BatchIndex    int             `json:"batch_index"`      // webhook: position within batch (1-based)
+	ContentType   string          `json:"content_type"`     // webhook: Content-Type header
+	Signature     string          `json:"signature"`        // webhook: X-Webhook-Signature header
 	Timestamp     string          `json:"timestamp_header"` // webhook: X-Webhook-Timestamp header
 }
 

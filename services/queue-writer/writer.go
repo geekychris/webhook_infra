@@ -7,8 +7,8 @@ import (
 
 	"github.com/example/event-gateway/internal/kafka"
 	"github.com/example/event-gateway/internal/model"
-	"github.com/example/event-gateway/internal/readyqueue"
 	queuev1 "github.com/example/event-gateway/internal/proto/queue/v1"
+	"github.com/example/event-gateway/internal/readyqueue"
 )
 
 // Writer consumes SendableEvent messages from Kafka, appends them to the
